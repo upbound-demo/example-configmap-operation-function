@@ -1,14 +1,4 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  creationTimestamp: "2025-11-20T16:18:38Z"
-  labels:
-    kubernetes.io/metadata.name: watched-resource
-  name: watched-resource
-  resourceVersion: "497"
-  uid: c80afadb-50d0-4302-8151-959219c491f5
-spec:
-  finalizers:
-  - kubernetes
-status:
-  phase: Active
+  name: dev-uswest2-myapp
