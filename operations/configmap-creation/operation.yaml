@@ -1,0 +1,23 @@
+apiVersion: ops.crossplane.io/v1alpha1
+kind: WatchOperation
+metadata:
+  name: configmap-creation
+spec:
+  operationTemplate:
+    spec:
+      mode: Pipeline
+      pipeline:
+      - functionRef:
+          name: upbound-demo-operation-configmapcf-creation
+        step: configmap-creation
+        requirements:
+          requiredResources:
+            - requirementName: configmap
+              apiVersion: v1
+              kind: ConfigMap
+              name: default-config
+              namespace: default
+      retryLimit: 3
+  watch:
+    apiVersion: v1
+    kind: Namespace

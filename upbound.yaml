@@ -1,0 +1,27 @@
+apiVersion: meta.dev.upbound.io/v2alpha1
+kind: Project
+metadata:
+  name: operation-configmap
+spec:
+  dependsOn:
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Function
+    package: xpkg.upbound.io/crossplane-contrib/function-dummy
+    version: '>=v0.0.0'
+  - apiVersion: pkg.crossplane.io/v1
+    kind: Function
+    package: xpkg.upbound.io/crossplane-contrib/function-auto-ready
+    version: '>=v0.0.0'
+  description: This is where you can describe your project.
+  imageConfig:
+  - matchImages:
+    - prefix: xpkg.upbound.io/upbound/function-interpreter-python:v0.5.0
+      type: Prefix
+    rewriteImage:
+      prefix: docker.io/haarchri/function-interpreter-python:v0.10.2
+  license: Apache-2.0
+  maintainer: Upbound User <user@example.com>
+  readme: |
+    This is where you can add a readme for your project.
+  repository: xpkg.upbound.io/upbound-demo/operation-configmap
+  source: github.com/upbound/project-template-scratch

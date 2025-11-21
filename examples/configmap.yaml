@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: default-config
+  namespace: default
+data:
+  ingress: "127.0.0.1.nip.io"
+  vpcId: vpc-12345678
+  image: nginx
